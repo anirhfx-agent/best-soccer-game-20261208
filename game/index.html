@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pixel Cup Soccer — 5-a-side arcade soccer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="scoreboard">
+    <div class="team home"><span class="dot red"></span><span id="homeName">RED STRIKERS</span></div>
+    <div id="score"><span id="homeScore">0</span><span class="dash">-</span><span id="awayScore">0</span></div>
+    <div class="team away"><span id="awayName">BLUE BOLTS</span><span class="dot blue"></span></div>
+    <div id="clock">00:00</div>
+    <div id="period">1ST HALF</div>
+  </header>
+
+  <div id="pitchWrap">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <div id="menu" class="overlay">
+      <h1>PIXEL CUP<br>SOCCER</h1>
+      <p class="tagline">5-a-side arcade soccer. You are the Red Strikers.<br>Outscore the Blue Bolts before full time.</p>
+      <div class="menuRow">
+        <label>Difficulty
+          <select id="difficulty">
+            <option value="amateur">Amateur</option>
+            <option value="pro" selected>Pro</option>
+            <option value="world">World Class</option>
+          </select>
+        </label>
+        <label>Match length
+          <select id="matchLength">
+            <option value="60">1 minute</option>
+            <option value="120" selected>2 minutes</option>
+            <option value="180">3 minutes</option>
+          </select>
+        </label>
+      </div>
+      <button id="startBtn" class="bigBtn">▶&nbsp; KICK OFF</button>
+      <p class="hint">Move <b>WASD / Arrows</b> · Shoot <b>Space</b> (hold to charge) or <b>left-click</b> toward the cursor · Pass <b>X</b> or <b>right-click</b> · Sprint <b>Shift</b> · Pause <b>P</b> · Restart <b>R</b> · Sound <b>M</b></p>
+    </div>
+
+    <div id="banner" class="hidden"></div>
+
+    <div id="pauseOv" class="overlay hidden">
+      <h2>PAUSED</h2>
+      <p>Take a breather. The crowd waits.</p>
+      <button id="resumeBtn" class="bigBtn">Resume (P)</button>
+      <button id="quitBtn" class="ghostBtn">Back to menu</button>
+    </div>
+
+    <div id="fulltime" class="overlay hidden">
+      <h2 id="ftTitle">FULL TIME</h2>
+      <p id="ftScore" class="ftScore">0 - 0</p>
+      <p id="ftVerdict"></p>
+      <table id="ftStats"></table>
+      <button id="againBtn" class="bigBtn">Play again (R)</button>
+      <button id="menuBtn" class="ghostBtn">Change settings</button>
+    </div>
+
+    <div id="help" class="hidden">
+      <b>Controls</b> — WASD/Arrows move · Space shoot (hold = power) · X pass · Shift sprint · Click shoot toward cursor · Right-click pass · P pause · R restart · M sound
+    </div>
+  </div>
+
+  <footer id="controls">
+    <div class="meters">
+      <div class="meter"><label>SHOT</label><div class="bar"><div id="powerFill"></div></div></div>
+      <div class="meter"><label>SPRINT</label><div class="bar"><div id="stamFill"></div></div></div>
+    </div>
+    <div id="status">Press KICK OFF to start. First to the most goals wins.</div>
+    <button id="soundBtn" title="Toggle sound (M)">🔊 Sound on</button>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
