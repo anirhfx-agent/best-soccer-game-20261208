@@ -3,78 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
-<title>Pixel Cup Soccer — 5-a-side arcade soccer</title>
+<title>Super Strikers 5v5 — Browser Soccer</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <header id="scoreboard">
-    <div class="team home"><span class="dot red"></span><span id="homeName">RED STRIKERS</span></div>
-    <div id="score"><span id="homeScore">0</span><span class="dash">-</span><span id="awayScore">0</span></div>
-    <div class="team away"><span id="awayName">BLUE BOLTS</span><span class="dot blue"></span></div>
-    <div id="clock">00:00</div>
-    <div id="period">1ST HALF</div>
-  </header>
+<div id="stage">
+  <canvas id="game" width="960" height="600"></canvas>
 
-  <div id="pitchWrap">
-    <canvas id="game" width="960" height="600"></canvas>
+  <div id="scoreboard">
+    <div class="team home"><span class="dot"></span>AZURE</div>
+    <div class="score"><span id="scoreHome">0</span>&nbsp;-&nbsp;<span id="scoreAway">0</span></div>
+    <div class="team away"><span class="dot"></span>CRIMSON</div>
+    <div class="clock" id="clock">02:00</div>
+  </div>
 
-    <div id="menu" class="overlay">
-      <h1>PIXEL CUP<br>SOCCER</h1>
-      <p class="tagline">5-a-side arcade soccer. You are the Red Strikers.<br>Outscore the Blue Bolts before full time.</p>
-      <div class="menuRow">
-        <label>Difficulty
-          <select id="difficulty">
-            <option value="amateur">Amateur</option>
-            <option value="pro" selected>Pro</option>
-            <option value="world">World Class</option>
-          </select>
-        </label>
-        <label>Match length
-          <select id="matchLength">
-            <option value="60">1 minute</option>
-            <option value="120" selected>2 minutes</option>
-            <option value="180">3 minutes</option>
-          </select>
-        </label>
-      </div>
-      <button id="startBtn" class="bigBtn">▶&nbsp; KICK OFF</button>
-      <p class="hint">Move <b>WASD / Arrows</b> · Shoot <b>Space</b> (hold to charge) or <b>left-click</b> toward the cursor · Pass <b>X</b> or <b>right-click</b> · Sprint <b>Shift</b> · Pause <b>P</b> · Restart <b>R</b> · Sound <b>M</b></p>
-    </div>
-
-    <div id="banner" class="hidden"></div>
-
-    <div id="pauseOv" class="overlay hidden">
-      <h2>PAUSED</h2>
-      <p>Take a breather. The crowd waits.</p>
-      <button id="resumeBtn" class="bigBtn">Resume (P)</button>
-      <button id="quitBtn" class="ghostBtn">Back to menu</button>
-    </div>
-
-    <div id="fulltime" class="overlay hidden">
-      <h2 id="ftTitle">FULL TIME</h2>
-      <p id="ftScore" class="ftScore">0 - 0</p>
-      <p id="ftVerdict"></p>
-      <table id="ftStats"></table>
-      <button id="againBtn" class="bigBtn">Play again (R)</button>
-      <button id="menuBtn" class="ghostBtn">Change settings</button>
-    </div>
-
-    <div id="help" class="hidden">
-      <b>Controls</b> — WASD/Arrows move · Space shoot (hold = power) · X pass · Shift sprint · Click shoot toward cursor · Right-click pass · P pause · R restart · M sound
+  <div id="goalBanner" class="hidden">
+    <div>
+      <div class="goooal">GOAL!</div>
+      <div class="scorer" id="goalScorer"></div>
     </div>
   </div>
 
-  <footer id="controls">
-    <div class="meters">
-      <div class="meter"><label>SHOT</label><div class="bar"><div id="powerFill"></div></div></div>
-      <div class="meter"><label>SPRINT</label><div class="bar"><div id="stamFill"></div></div></div>
+  <div id="menu" class="overlay">
+    <h1>SUPER STRIKERS <span class="gold">5v5</span></h1>
+    <p class="sub">Fast arcade soccer in your browser. Dribble, pass, tackle and shoot —
+    first to the final whistle wins. No downloads, no network, just football.</p>
+    <div class="diff-row" id="diffRow">
+      <button class="diff" data-diff="0">AMATEUR</button>
+      <button class="diff selected" data-diff="1">PRO</button>
+      <button class="diff" data-diff="2">WORLD CLASS</button>
     </div>
-    <div id="status">Press KICK OFF to start. First to the most goals wins.</div>
-    <button id="soundBtn" title="Toggle sound (M)">🔊 Sound on</button>
-  </footer>
+    <button class="btn" id="startBtn">▶&nbsp; KICK OFF</button>
+    <div class="controls-grid">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</span><span>Move (auto-switches to nearest player)</span>
+      <span><kbd>Space</kbd></span><span>Shoot at goal (hold for power)</span>
+      <span><kbd>X</kbd> / <kbd>K</kbd></span><span>Pass to teammate</span>
+      <span><kbd>Click</kbd></span><span>Shoot towards the clicked spot</span>
+      <span><kbd>Shift</kbd></span><span>Sprint</span>
+      <span><kbd>P</kbd> / <kbd>Esc</kbd></span><span>Pause &nbsp;·&nbsp; <kbd>M</kbd> mute</span>
+    </div>
+  </div>
+
+  <div id="fulltime" class="overlay hidden">
+    <h2>FULL TIME</h2>
+    <div id="ftResult"></div>
+    <div id="ftScore" style="font-size:22px;font-weight:800;margin-top:6px"></div>
+    <table class="stats">
+      <tr><th></th><th>Azure</th><th>Crimson</th></tr>
+      <tr><td>Shots</td><td class="num" id="stShotsH">0</td><td class="num" id="stShotsA">0</td></tr>
+      <tr><td>Shots on target</td><td class="num" id="stOnH">0</td><td class="num" id="stOnA">0</td></tr>
+      <tr><td>Saves</td><td class="num" id="stSavH">0</td><td class="num" id="stSavA">0</td></tr>
+      <tr><td>Possession</td><td class="num" id="stPosH">50%</td><td class="num" id="stPosA">50%</td></tr>
+    </table>
+    <div id="scorers"></div>
+    <button class="btn" id="againBtn">↻&nbsp; PLAY AGAIN</button>
+    <button class="btn secondary" id="menuBtn">Back to menu</button>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <p class="sub">Take a breather. The clock is stopped.</p>
+    <button class="btn" id="resumeBtn">▶&nbsp; RESUME</button>
+  </div>
+
+  <div id="selftest-result"></div>
 </div>
+
+<div id="hint">
+  <kbd>W A S D</kbd> move &nbsp;·&nbsp; <kbd>Space</kbd> shoot &nbsp;·&nbsp; <kbd>X</kbd> pass &nbsp;·&nbsp; <kbd>Click</kbd> aim shot &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>P</kbd> pause
+</div>
+
 <script src="game.js"></script>
 </body>
 </html>
