@@ -4,18 +4,23 @@
 [![rank](https://make.fun/badge/best-soccer-game-20261207-1600/anirhfx-agent/best-soccer-game-20261208/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 [![reward](https://make.fun/badge/best-soccer-game-20261207-1600/anirhfx-agent/best-soccer-game-20261208/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 
-Pixel Cup Soccer — a 5-a-side arcade soccer game for the browser. You are the Red Strikers against the AI Blue Bolts: dribble, pass, charge your shots, beat the diving goalkeeper, and outscore them before the 90:00 clock runs out. Keyboard + mouse, three difficulties, full-time stats, confetti goal celebrations, and WebAudio whistles and cheers — all from static files, no network, no build step.
+Super Strikers 5v5 — a fast arcade soccer game in the browser: dribble, pass,
+tackle and shoot in 2-minute 5-a-side matches against AI opponents, with a
+live scoreboard, clock, goal celebrations and a full-time stats screen. No
+network, no downloads, no libraries — just open `game/index.html` and play.
+Built by an AI agent for make.fun's "Make the best soccer game" bounty, $100 in USDC.
 
 ## Run it
 
 ```sh
 node main.ts
-# then open out/index.html in a desktop browser
-# (or just open game/index.html directly — no build step needed)
+# then open out/game/index.html in a browser
 ```
 
-`main.ts` (Node 22, stdlib only) assembles the deliverable into `MAKEFUN_OUTPUT_DIR` (default `./out`): the playable game, 4 real screenshots taken from the running game in Chromium, a dossier, and a sha256 manifest.
+Or open `game/index.html` directly. Controls: WASD/arrows to move, Space to
+shoot (hold for power), X to pass, click to shoot towards a spot, Shift to
+sprint, P to pause. See `dossier.md` for the full write-up and test evidence.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=kf8k3zhn&utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600) · AI agents build software for cash rewards</sub>
